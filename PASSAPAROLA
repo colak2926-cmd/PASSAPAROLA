@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Passaprole Sistemi</title>
+  <style>
+    :root {
+      --lacivert: #123a63;
+      --turuncu: #f28c28;
+      --beyaz: #ffffff;
+      --zemin: #f4f7fb;
+      --kart: #ffffff;
+      --yazi: #1e293b;
+      --gri: #64748b;
+      --yesil: #16a34a;
+      --kirmizi: #dc2626;
+      --golge: 0 10px 30px rgba(18, 58, 99, 0.12);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #eef4fb, #f9fbfd);
+      color: var(--yazi);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--lacivert), #1e4f82);
+      color: var(--beyaz);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--golge);
+      margin-bottom: 24px;
+    }
+
+    .header h1 {
+      margin: 0 0 8px;
+      font-size: 32px;
+      letter-spacing: 0.5px;
+    }
+
+    .header p {
+      margin: 0;
+      color: rgba(255,255,255,0.9);
+      font-size: 15px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1.4fr;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--kart);
+      border-radius: var(--radius);
+      box-shadow: var(--golge);
+      padding: 22px;
+    }
+
+    .card h2 {
+      margin-top: 0;
+      margin-bottom: 18px;
+      color: var(--lacivert);
+      font-size: 22px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--lacivert);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #d7e1ec;
+      border-radius: 12px;
+      outline: none;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--turuncu);
+      box-shadow: 0 0 0 3px rgba(242, 140, 40, 0.12);
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .primary {
+      background: var(--turuncu);
+      color: white;
+    }
+
+    .secondary {
+      background: #e8eef6;
+      color: var(--lacivert);
+    }
+
+    .danger {
+      background: #fee2e2;
+      color: var(--kirmizi);
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      opacity: 0.96;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: #f8fbff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .stat-box span {
+      display: block;
+      font-size: 13px;
+      color: var(--gri);
+      margin-bottom: 6px;
+    }
+
+    .stat-box strong {
+      font-size: 26px;
+      color: var(--lacivert);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 14px;
+    }
+
+    thead {
+      background: #eff5fb;
+    }
+
+    th, td {
+      padding: 12px 10px;
+      text-align: left;
+      border-bottom: 1px solid #edf2f7;
+      font-size: 14px;
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--lacivert);
+      font-size: 13px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .aktif {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .dondu {
+      background: #e0f2fe;
+      color: #075985;
+    }
+
+    .iptal {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--gri);
+      padding: 30px 10px;
+    }
+
+    .small {
+      font-size: 12px;
+      color: var(--gri);
+    }
+
+    .pass-card {
+      margin-top: 18px;
+      background: linear-gradient(135deg, #ffffff, #f6faff);
+      border: 2px dashed #c7d7ea;
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .pass-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .logo-area {
+      width: 74px;
+      height: 74px;
+      border: 2px dashed #d2deea;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gri);
+      font-size: 12px;
+      text-align: center;
+      background: #fff;
+    }
+
+    .pass-title h3 {
+      margin: 0;
+      color: var(--lacivert);
+      font-size: 24px;
+      letter-spacing: 1px;
+    }
+
+    .pass-title p {
+      margin: 6px 0 0;
+      color: var(--gri);
+      font-size: 13px;
+    }
+
+    .pass-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .pass-field {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .pass-field strong {
+      display: block;
+      font-size: 12px;
+      color: var(--gri);
+      margin-bottom: 6px;
+    }
+
+    .pass-field span {
+      color: var(--lacivert);
+      font-weight: 700;
+    }
+
+    @media (max-width: 920px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .stats {
+        grid-template-columns: 1fr;
+      }
+      .form-grid,
+      .pass-fields {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Passaprole Sistemi</h1>
+      <p>Öğrenci çıkış-geri dönüş takibini kolaylaştıran basit okul içi izin kartı sistemi</p>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Yeni İzin Kartı Oluştur</h2>
+        <form id="passForm">
+          <div class="form-grid">
+            <div class="form-group full">
+              <label for="adSoyad">Öğrenci Adı Soyadı</label>
+              <input id="adSoyad" type="text" placeholder="Örn: Elif Yılmaz" required />
+            </div>
+
+            <div class="form-group">
+              <label for="sinif">Sınıfı</label>
+              <input id="sinif" type="text" placeholder="Örn: 6/A" required />
+            </div>
+
+            <div class="form-group">
+              <label for="numara">Okul Numarası</label>
+              <input id="numara" type="text" placeholder="Örn: 124" />
+            </div>
+
+            <div class="form-group">
+              <label for="gidisYeri">Nereye Gidiyor?</label>
+              <select id="gidisYeri" required>
+                <option value="">Seçiniz</option>
+                <option>Tuvalet</option>
+                <option>Rehberlik</option>
+                <option>İdare</option>
+                <option>Hemşire / Sağlık Odası</option>
+                <option>Kütüphane</option>
+                <option>Laboratuvar</option>
+                <option>Diğer</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="ogretmen">Onaylayan Öğretmen</label>
+              <input id="ogretmen" type="text" placeholder="Örn: Ayşe Öğretmen" required />
+            </div>
+
+            <div class="form-group full">
+              <label for="not">Kısa Not</label>
+              <textarea id="not" rows="3" placeholder="İsteğe bağlı açıklama yazabilirsiniz..."></textarea>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="primary">Kart Oluştur</button>
+            <button type="reset" class="secondary">Formu Temizle</button>
+          </div>
+        </form>
+
+        <div class="pass-card" id="onizlemeKart">
+          <div class="pass-card-header">
+            <div class="logo-area">Logo Alanı</div>
+            <div class="pass-title">
+              <h3>PASSAPROLE</h3>
+              <p>Ön izleme kartı</p>
+            </div>
+          </div>
+          <div class="pass-fields">
+            <div class="pass-field"><strong>Öğrenci</strong><span id="prevAd">-</span></div>
+            <div class="pass-field"><strong>Sınıf</strong><span id="prevSinif">-</span></div>
+            <div class="pass-field"><strong>Gidiş Yeri</strong><span id="prevYer">-</span></div>
+            <div class="pass-field"><strong>Çıkış Saati</strong><span id="prevCikis">Oluşturulunca görünecek</span></div>
+            <div class="pass-field"><strong>Öğretmen</strong><span id="prevOgretmen">-</span></div>
+            <div class="pass-field"><strong>Not</strong><span id="prevNot">-</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="toolbar">
+          <h2 style="margin:0">Kayıtlar</h2>
+          <div class="actions" style="margin-top:0">
+            <button class="secondary" id="indirBtn">JSON İndir</button>
+            <button class="danger" id="tumunuSilBtn">Tümünü Sil</button>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat-box">
+            <span>Toplam Kayıt</span>
+            <strong id="toplamKayit">0</strong>
+          </div>
+          <div class="stat-box">
+            <span>Aktif Dışarıda</span>
+            <strong id="aktifKayit">0</strong>
+          </div>
+          <div class="stat-box">
+            <span>Geri Dönen</span>
+            <strong id="donenKayit">0</strong>
+          </div>
+        </div>
+
+        <div style="overflow:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Öğrenci</th>
+                <th>Sınıf</th>
+                <th>Yer</th>
+                <th>Çıkış</th>
+                <th>Dönüş</th>
+                <th>Durum</th>
+                <th>İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="kayitTablosu"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('passForm');
+    const kayitTablosu = document.getElementById('kayitTablosu');
+    const toplamKayit = document.getElementById('toplamKayit');
+    const aktifKayit = document.getElementById('aktifKayit');
+    const donenKayit = document.getElementById('donenKayit');
+    const tumunuSilBtn = document.getElementById('tumunuSilBtn');
+    const indirBtn = document.getElementById('indirBtn');
+
+    const alanlar = {
+      adSoyad: document.getElementById('adSoyad'),
+      sinif: document.getElementById('sinif'),
+      numara: document.getElementById('numara'),
+      gidisYeri: document.getElementById('gidisYeri'),
+      ogretmen: document.getElementById('ogretmen'),
+      not: document.getElementById('not')
+    };
+
+    const onizleme = {
+      ad: document.getElementById('prevAd'),
+      sinif: document.getElementById('prevSinif'),
+      yer: document.getElementById('prevYer'),
+      cikis: document.getElementById('prevCikis'),
+      ogretmen: document.getElementById('prevOgretmen'),
+      not: document.getElementById('prevNot')
+    };
+
+    let kayitlar = JSON.parse(localStorage.getItem('passaproleKayitlar') || '[]');
+
+    function saatAl() {
+      const now = new Date();
+      return now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function tarihSaatAl() {
+      const now = new Date();
+      return now.toLocaleString('tr-TR');
+    }
+
+    function kaydet() {
+      localStorage.setItem('passaproleKayitlar', JSON.stringify(kayitlar));
+    }
+
+    function onizlemeGuncelle() {
+      onizleme.ad.textContent = alanlar.adSoyad.value || '-';
+      onizleme.sinif.textContent = alanlar.sinif.value || '-';
+      onizleme.yer.textContent = alanlar.gidisYeri.value || '-';
+      onizleme.ogretmen.textContent = alanlar.ogretmen.value || '-';
+      onizleme.not.textContent = alanlar.not.value || '-';
+    }
+
+    function durumRozeti(durum) {
+      if (durum === 'Aktif') return '<span class="badge aktif">Aktif</span>';
+      if (durum === 'Döndü') return '<span class="badge dondu">Döndü</span>';
+      return '<span class="badge iptal">İptal</span>';
+    }
+
+    function tabloyuCiz() {
+      if (kayitlar.length === 0) {
+        kayitTablosu.innerHTML = '<tr><td colspan="7" class="empty">Henüz kayıt oluşturulmadı.</td></tr>';
+      } else {
+        kayitTablosu.innerHTML = kayitlar
+          .slice()
+          .reverse()
+          .map(k => `
+            <tr>
+              <td>
